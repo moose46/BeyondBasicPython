@@ -76,3 +76,29 @@ else:
 # pythonic example
 numberOfPets = {"dogs": 2}
 print(f"Number of cats: {numberOfPets.get('cats', 0)}")
+
+# Use collections.defaultdict to avoid KeyError pp. 99
+from collections import defaultdict
+scores = defaultdict(int)
+scores["Alice"] += 1
+print(f"Alice's score: {scores['Alice']}")
+scores["Harry"]
+print(f"Harry's score: {scores['Harry']}")  
+scores["Harry"] += 40
+print(f"Harry's score: {scores['Harry']}")  # 40
+
+
+booksReeadBy = defaultdict(list)
+booksReeadBy["Alice"].append("The Great Gatsby")
+booksReeadBy["Alice"].append("The Catcher in the Rye")
+print(f"Alice's books: {booksReeadBy['Alice']}")
+print(f"Bob's books: {booksReeadBy['Bob']}")  # Bob has no books, but no KeyError
+
+
+# Use Dictionaries instead of if statements pp. 100
+holiday = {"New Year's Day": "January 1", "Independence Day": "July 4", "Thanksgiving": "November 24", "Christmas": "December 25"}
+print(f"Independence Day is on {holiday['Independence Day']}")
+print(f"Christmas is on {holiday['Christmas']}")
+
+spam = "dog"
+print(spam in ("cat", "dog", "monkey", "elephant", "giraffe"))

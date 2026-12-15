@@ -60,8 +60,14 @@ print(f"The sum of 4 and 2 is {4 + 2} Correct")  # correct
 
 
 # Parameters vs. Arguments pp. 128
-def greeting(name: str, species: str) -> None:  # Parameters
+def greeting(name: str, species: str = "dog") -> None:  # Parameters
     print(f"{name} is a {species}!")
 
 
 greeting("Fluffy", "cat")  # arguments
+greeting("Fido")  # arguments, species defaults to "dog"
+
+# bytecode vs. source code pp. 129
+# https://youtu.be/mxjv9Kqzwil
+# https://docs.python.org/3/glossary.html
+

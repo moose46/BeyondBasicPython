@@ -33,13 +33,28 @@ for word in greetings:
 greetings = newGreetings
 print(f"{greetings}")
 
-# references, Memory and sys.getsizeof()
+# references, Memory and sys.getsizeof() pp.138
 import sys
 
 print(sys.getsizeof("cat"))
 print(sys.getsizeof("this is a much longer string than just the word 'cat'"))
-print(sys.getsizeof(["cat"]))
-print(sys.getsizeof("poop"))
-a = {"poo": 2}
-print(a)
-a = [""]
+
+numbers = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+print(numbers)
+for i, number in enumerate(numbers):
+    numbers[i] = int(number)
+print(numbers)
+
+spam = ["cat", "dog", "eel"]
+cheese = spam
+print(cheese)
+print(spam)
+spam[2] = "MOOSE"
+print(spam)
+print(cheese)
+print(f"spam={id(spam)} cheese={id(cheese)}")
+
+import copy
+bacon = [2,4,8,16]
+ham = copy.copy(bacon)
+print(f"ham={id(ham)} bacon={id(bacon)}")
